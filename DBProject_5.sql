@@ -1,5 +1,8 @@
 CREATE SCHEMA IF NOT EXISTS InternshipDB;
 
+CREATE TYPE STATUS AS ENUM ('В процессе', 'Завершена', 'Отменена');
+
+
 CREATE TABLE InternshipDB.Company (
                          CompanyID SERIAL PRIMARY KEY,
                          CompanyName VARCHAR(200) NOT NULL
@@ -42,6 +45,7 @@ CREATE TABLE InternshipDB.StudentInternship (
                                    StudentInternID SERIAL PRIMARY KEY,
                                    StudentID INT NOT NULL,
                                    InternshipID INT NOT NULL,
+                                   Status STATUS NOT NULL,
                                    StartDate DATE NOT NULL,
                                    EndDate DATE NOT NULL,
                                    FOREIGN KEY (StudentID) REFERENCES InternshipDB.Student(StudentID),
