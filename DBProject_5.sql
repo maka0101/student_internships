@@ -42,7 +42,6 @@ CREATE TABLE InternshipDB.StudentInternship (
                                    StudentInternID SERIAL PRIMARY KEY,
                                    StudentID INT NOT NULL,
                                    InternshipID INT NOT NULL,
-                                   Status VARCHAR(50) CHECK (Status IN ('В процессе', 'Завершена', 'Прекращена')),
                                    StartDate DATE NOT NULL,
                                    EndDate DATE NOT NULL,
                                    FOREIGN KEY (StudentID) REFERENCES InternshipDB.Student(StudentID),
